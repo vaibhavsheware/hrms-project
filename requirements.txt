@@ -1,0 +1,12 @@
+fastapi
+uvicorn[standard]
+SQLAlchemy
+python-multipart
+passlib
+argon2-cffi
+python-jose
+python-docx
+pdfplumber
+celery[redis]
+redis
+slowapi

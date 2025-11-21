@@ -1,9 +1,6 @@
 # main.py
 from fastapi import FastAPI
 
-from database.database import engine
-from database.models import Base
-
 from routers.jobs_router import router
 from routers.users_router import user_route
 from routers.resume_router import resume_router
@@ -15,11 +12,28 @@ from slowapi.util import get_remote_address
 from slowapi.errors import RateLimitExceeded
 from slowapi.middleware import SlowAPIMiddleware
 
+from fastapi.middleware.cors import CORSMiddleware
 
 app = FastAPI(
     title="HRMS Job Portal API",
     description="Backend API for Job Portal with Auth, Resume Parsing, RBAC, Celery",
     version="1.0.0"
+)
+
+# Allow origins
+origins = [
+    "http://localhost:3000",   # React local
+    "http://127.0.0.1:3000",
+    "http://localhost:5173",   # Vite frontend
+    "*",                       # Allow all (not recommended in production)
+]
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 # Set Rate Limiter

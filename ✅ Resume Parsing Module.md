@@ -1,3 +1,6 @@
+AWS key pair:
+hrms-aws
+
 app/
 ├── main.py
 ├── routers/

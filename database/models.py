@@ -1,10 +1,7 @@
 # models.py
 from sqlalchemy import Column, Integer, String, Text, Boolean, DateTime
-from sqlalchemy.orm import declarative_base
+from database.database import Base, engine
 from datetime import datetime
-from database.database import engine
-
-Base = declarative_base()
 
 Base.metadata.create_all(bind=engine)
 

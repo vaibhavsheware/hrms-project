@@ -6,7 +6,7 @@ from routers.users_router import user_route
 from routers.resume_router import resume_router
 from routers.root import root_router
 
-
+from database.database import engine, Base
 from slowapi import Limiter, _rate_limit_exceeded_handler
 from slowapi.util import get_remote_address
 from slowapi.errors import RateLimitExceeded
@@ -19,6 +19,14 @@ app = FastAPI(
     description="Backend API for Job Portal with Auth, Resume Parsing, RBAC, Celery",
     version="1.0.0"
 )
+
+# Create all tables on app startup
+@app.on_event("startup")
+def startup_event():
+    """Initialize database tables and cleanup connections on startup."""
+    engine.dispose()
+    Base.metadata.create_all(bind=engine)
+    print("✓ Database initialized on startup.")
 
 # Allow origins
 origins = [

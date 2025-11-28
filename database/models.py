@@ -1,9 +1,9 @@
 # models.py
 from sqlalchemy import Column, Integer, String, Text, Boolean, DateTime
-from database.database import Base, engine
+from database.database import Base
 from datetime import datetime
 
-Base.metadata.create_all(bind=engine)
+# DO NOT call create_all here! Moved to main.py startup event.
 
 class Job(Base):
     __tablename__ = "jobs"
